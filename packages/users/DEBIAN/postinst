@@ -49,7 +49,8 @@ systemctl enable --now public-keys-sync.path homes-sync.path
 systemctl enable public-keys-sync.timer homes-sync.timer
 systemctl restart public-keys-sync.timer homes-sync.timer
 
-# Initial sync with the current metadata
-systemctl start --no-block public-keys-sync.service homes-sync.service
+# Initial sync with the current metadata (|| true: sync may fail on fresh
+# installs where metadata.json does not exist yet, that must not fail postinst)
+systemctl start --no-block public-keys-sync.service homes-sync.service || true
 
 exit 0      
