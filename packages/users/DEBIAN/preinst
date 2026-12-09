@@ -1,0 +1,12 @@
+#!/bin/bash
+
+set -e
+
+# Timers were replaced by .path units
+if [ "$1" = "upgrade" ]; then
+  for t in public-keys-sync.timer homes-sync.timer; do
+    systemctl disable --now "$t" 2>/dev/null || true
+  done
+fi
+
+exit 0
