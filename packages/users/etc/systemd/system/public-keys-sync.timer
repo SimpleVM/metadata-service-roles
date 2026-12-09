@@ -1,0 +1,10 @@
+[Unit]
+Description=Fallback run of the public key sync every 30 minutes
+
+[Timer]
+OnBootSec=30min
+OnUnitActiveSec=30min
+Unit=public-keys-sync.service
+
+[Install]
+WantedBy=timers.target

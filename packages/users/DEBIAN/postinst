@@ -45,6 +45,10 @@ chmod 755 /etc/simplevm/homes/homes_sync.sh
 systemctl enable public-keys-sync.service homes-sync.service
 systemctl enable --now public-keys-sync.path homes-sync.path
 
+# Fallback timers for retries after failed runs
+systemctl enable public-keys-sync.timer homes-sync.timer
+systemctl restart public-keys-sync.timer homes-sync.timer
+
 # Initial sync with the current metadata
 systemctl start --no-block public-keys-sync.service homes-sync.service
 

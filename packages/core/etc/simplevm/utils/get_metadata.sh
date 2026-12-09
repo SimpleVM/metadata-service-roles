@@ -130,13 +130,6 @@ full_response=$(curl -s --connect-timeout 5 --max-time 20 -o - -w "%{http_code}"
 response_status="${full_response: -3}"
 metadata_response="${full_response%???}"
 
-if [ $? -ne 0 ]; then
-  log_message "Error: Failed to fetch metadata"
-  reset_interval
-  exit 1
-fi
-
-
 
 # Check the status code and act accordingly
 if [ "$response_status" = "000" ]; then

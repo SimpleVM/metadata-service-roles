@@ -1,0 +1,10 @@
+[Unit]
+Description=Fallback run of the homes sync every 30 minutes
+
+[Timer]
+OnBootSec=30min
+OnUnitActiveSec=30min
+Unit=homes-sync.service
+
+[Install]
+WantedBy=timers.target
