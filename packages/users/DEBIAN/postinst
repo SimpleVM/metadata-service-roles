@@ -41,18 +41,16 @@ service ssh restart
 # Make homes sync script executable
 chmod 755 /etc/simplevm/homes/homes_sync.sh
 
-# Enable the public-keys-sync service and timer
-systemctl enable public-keys-sync.service
-systemctl enable public-keys-sync.timer
+# Services run once at boot, afterwards on every metadata.json change
+systemctl enable public-keys-sync.service homes-sync.service
+systemctl enable --now public-keys-sync.path homes-sync.path
 
-# Start the public-keys-sync timer
-systemctl start public-keys-sync.timer
+# Fallback timers for retries after failed runs
+systemctl enable public-keys-sync.timer homes-sync.timer
+systemctl restart public-keys-sync.timer homes-sync.timer
 
-# Enable the homes-sync service and timer
-systemctl enable homes-sync.service
-systemctl enable homes-sync.timer
-
-# Start the homes-sync timer
-systemctl start homes-sync.timer
+# Initial sync with the current metadata (|| true: sync may fail on fresh
+# installs where metadata.json does not exist yet, that must not fail postinst)
+systemctl start --no-block public-keys-sync.service homes-sync.service || true
 
 exit 0      

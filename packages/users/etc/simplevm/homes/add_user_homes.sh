@@ -33,7 +33,7 @@ if ! /etc/simplevm/utils/check_version.sh "metadata_version" "$SCRIPT_VERSION" "
   exit 1
 fi
 
-if ! /etc/simplevm/utils/check_version.sh "home_users" "$SCRIPT_VERSION" "$(echo "$response" | jq -r '.home_user_version')"; then
+if ! /etc/simplevm/utils/check_version.sh "home_user_version" "$SCRIPT_VERSION" "$(echo "$response" | jq -r '.home_user_version')"; then
   log_message "home_users version $(echo "$response" | jq -r '.home_user_version') incompatible. Exiting."
   exit 1
 fi
