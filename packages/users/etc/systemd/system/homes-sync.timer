@@ -1,9 +1,9 @@
 [Unit]
-Description=Runs the homes script in /etc/simplevm/ every 2 minutes
+Description=Fallback run of the homes sync every 30 minutes
 
 [Timer]
-OnBootSec=5min
-OnUnitActiveSec=2min
+OnBootSec=30min
+OnUnitActiveSec=30min
 Unit=homes-sync.service
 
 [Install]
