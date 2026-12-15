@@ -130,13 +130,6 @@ full_response=$(curl -s --connect-timeout 5 --max-time 20 -o - -w "%{http_code}"
 response_status="${full_response: -3}"
 metadata_response="${full_response%???}"
 
-if [ $? -ne 0 ]; then
-  log_message "Error: Failed to fetch metadata"
-  reset_interval
-  exit 1
-fi
-
-
 
 # Check the status code and act accordingly
 if [ "$response_status" = "000" ]; then
@@ -167,7 +160,20 @@ elif [ "$response_status" -eq 200 ]; then
   # Successful response; proceed to any further processing if needed
   # Write the metadata to a temporary file
   TMP_FILE="${METADATA_OUTPUT_FILE}.tmp"
-  echo "${metadata_response}"| jq > "${TMP_FILE}"
+  if ! echo "${metadata_response}" | jq . > "${TMP_FILE}" || [ ! -s "${TMP_FILE}" ]; then
+    rm -f "${TMP_FILE}"
+    log_message "Error: Received invalid metadata JSON, keeping existing ${METADATA_OUTPUT_FILE}"
+    reset_interval
+    exit 1
+  fi
+
+  # Only replace on content change, the .path units trigger on every write
+  if cmp -s "${TMP_FILE}" "${METADATA_OUTPUT_FILE}"; then
+    rm -f "${TMP_FILE}"
+    log_message "Metadata unchanged"
+    reset_interval
+    exit 0
+  fi
 
   # Rename the temporary file to the original filename
   if mv -f "${TMP_FILE}" "${METADATA_OUTPUT_FILE}"; then

@@ -1,0 +1,9 @@
+[Unit]
+Description=Sync SSH keys when metadata.json changes
+
+[Path]
+PathChanged=/etc/simplevm/metadata.json
+Unit=public-keys-sync.service
+
+[Install]
+WantedBy=multi-user.target

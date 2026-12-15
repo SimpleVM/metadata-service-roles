@@ -1,0 +1,9 @@
+[Unit]
+Description=Sync homes when metadata.json changes
+
+[Path]
+PathChanged=/etc/simplevm/metadata.json
+Unit=homes-sync.service
+
+[Install]
+WantedBy=multi-user.target
